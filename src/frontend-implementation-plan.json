@@ -1,0 +1,29 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Constrain final-step “No” button dodge within viewport and near original position",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Constrain the final Valentine prompt “No” button dodge so it stays fully within the viewport and within a small radius of its original position while preserving the existing 5-dodge limit and click escalation flow.",
+      "acceptanceCriteria": [
+        "On the final Valentine prompt step, the “No” button never renders partially or fully off-screen during cursor-dodge behavior (it remains fully visible within the viewport).",
+        "During each dodge, the “No” button displacement from its initial/original position is kept within a small, bounded radius (i.e., it stays near its original position rather than traveling across the screen).",
+        "The dodge behavior still triggers when the cursor approaches the “No” button and still counts toward the existing maximum of 5 dodges before returning to its original position.",
+        "After the dodge limit is reached and the button returns, layout remains stable (no persistent fixed-position offset) and the “No” click escalation flow continues to work as currently implemented."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/valentine/useNoButtonDodge.ts",
+          "operation": "modify",
+          "description": "Update dodge positioning logic to (1) capture the button’s initial/original viewport position once, (2) compute each dodge target from that original position (not the current position) with a reduced maximum radius/displacement, and (3) clamp the final target so the full button stays within the viewport (including a small padding). Preserve the existing cursor-proximity trigger and the existing maximum of 5 dodges, and ensure that after the limit is reached the hook fully restores the button’s original layout/positioning (clearing any fixed-position offsets/styles) so no persistent offset remains."
+        },
+        {
+          "path": "frontend/src/components/valentine/ValentinePromptStep.tsx",
+          "operation": "modify",
+          "description": "Ensure the final Valentine prompt still wires the “No” button ref into the dodge hook and that any styling/structure around the buttons does not interfere with stable return-to-origin behavior (e.g., avoid introducing layout shifts when the hook temporarily repositions the button). Keep all user-facing text unchanged and preserve the current “No” click escalation behavior and the 5-dodge maximum semantics."
+        }
+      ]
+    }
+  ]
+}

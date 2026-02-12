@@ -1,0 +1,23 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-final-valentine-prompt-no-button-dodge-behavior-so-the-button-never-moves-out-of-the-visible-screen-area-and-does-not-move-very-far-from-its-original-position-when-dodging-reduce-dodge-distance-and-constrain-movement-relative-to-the-button-s-original-location",
+      "featureTitle": "Update the final Valentine prompt “No” button dodge behavior so the button never moves out of the visible screen area and does not move very far from its original position when dodging (reduce dodge distance and constrain movement relative to the button’s original location).",
+      "files": [
+        "frontend/src/components/valentine/useNoButtonDodge.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

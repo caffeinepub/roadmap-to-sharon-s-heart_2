@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Main application component managing the Valentine adventure flow state machine with 9 distinct steps (intro, continue, challenge-intro, 3 quiz levels, treasure, valentine prompt, ending) and treasure activation state.",
+  "frontend/src/story/dialogue.ts": "Centralized dialogue strings for all story steps with updated intro welcome message, new continueGreeting for the congratulations text, revised continueNo one-way street message, and ending message with Valentine's Day wish appended.",
+  "frontend/src/story/quizLogic.ts": "Pure validation functions for the 3-level quiz gate with case-insensitive answer checking for \"Liz\" and \"July 29\" variants.",
+  "frontend/src/components/valentine/StepShell.tsx": "Reusable layout wrapper component providing consistent styling, centering, and background for all adventure steps.",
+  "frontend/src/components/valentine/GuideSpeech.tsx": "Reusable component displaying the guide character avatar with speech bubble UI for dialogue throughout the experience.",
+  "frontend/src/components/valentine/IntroStep.tsx": "Intro screen component showing the welcome message with the guide character and a continue button that appears after a delay.",
+  "frontend/src/components/valentine/ContinueJourneyStep.tsx": "Continue journey prompt with Yes/No buttons that displays both the congratulations greeting and continue question by default, or the one-way street message after clicking No.",
+  "frontend/src/components/valentine/QuizLevelStep.tsx": "Reusable quiz component for all 3 levels with input validation, success/error states, and laughing face icon on wrong answers.",
+  "frontend/src/components/valentine/TreasureStep.tsx": "Treasure reveal screen with clickable treasure chest that triggers the heart flood effect and updates guide dialogue.",
+  "frontend/src/components/valentine/HeartFloodEffect.tsx": "Animated overlay spawning continuous floating heart emojis from bottom to top with initial burst effect.",
+  "frontend/src/components/valentine/ValentinePromptStep.tsx": "Final Valentine question with Yes/No buttons; implements growing Yes button and escalating messages on No clicks.",
+  "frontend/src/components/valentine/useNoButtonDodge.ts": "Custom hook managing cursor-proximity detection and No button dodge behavior with constrained movement (60-100px radius from original position, fully within viewport with padding), maximum 5 dodges, and stable return-to-origin logic that clears all positioning styles.",
+  "frontend/src/components/valentine/EndingStep.tsx": "Final congratulations screen that splits the ending message to display the Valentine wish (\"Happy Valentines Day to the love of my life ❤️🥰🫶\") as a separate, larger paragraph (text-2xl/3xl) below the main GuideSpeech message, with celebration emojis, restart button, and footer attribution.",
+  "frontend/src/index.css": "Global styles with warm Valentine color palette (reds, pinks, cream, gold), custom animations (float, fade, treasure-glow), speech bubble styling, and background pattern; fixed to avoid @apply with opacity modifiers by using direct CSS properties.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Valentine theme colors, custom fonts (Georgia, Brush Script MT), and keyframe animations for floating hearts and guide character.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file as no backend queries are needed for this client-side Valentine adventure.",
+  "frontend/domain.config.json": "Single source of truth for production domain configuration, set to \"roadmap-to-sharons-heart\" (valid platform domain format).",
+  "frontend/src/utils/validateProductionDomain.ts": "Domain validation utility with regex checking (5-50 chars, letters/numbers/hyphens only) and preflight check function that validates configuration at build time.",
+  "frontend/src/main.tsx": "Application entry point with QueryClient, InternetIdentityProvider, and preflight domain validation check that runs before app initialization."
+}

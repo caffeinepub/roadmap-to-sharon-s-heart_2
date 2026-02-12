@@ -1,2 +1,3 @@
-# roadmap-to-sharon-s-heart_2
-Exported from Caffeine project: Roadmap to Sharon's Heart ♥️
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

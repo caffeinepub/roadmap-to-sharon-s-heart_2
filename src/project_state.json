@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 11,
+  "summary": "Build an interactive adventure/love-themed Valentine website gift for Liz titled \"Roadmap to Sharon's Heart ♥️\", featuring a caricature guide character, 3-level Q&A gate, treasure reveal with floating hearts, and a playful final Valentine prompt with evasive/expanding buttons and escalating \"No\" responses.",
+  "architectural_notes": [
+    "Choose a layout (single-page vs multi-screen) that best fits the story flow; user deferred choice to builder.",
+    "Design flow as state-driven stages (intro, continue, level1, level2, level3, treasure, final question, end) with transitions and dialog scripting.",
+    "Update scripted dialogue copy: split original intro into two steps (Intro: “Oh hello there. I’m the guide to Sharon's Heart. Welcome!!”; Next page: “No girl has ever made it to this guy's heart. You're the first person to reach this far. Congrats!!!!”).",
+    "Revise “one-way street” refusal text to: “Oh Oh. This is a one-way street, dear. The only way is forward. Don't you want to find out what he is hiding in his heart?”",
+    "Append final “Yes” completion message with an additional wish line: “Happy Valentines Day to the love of my life ❤️🥰🫶”",
+    "Final completion wish line “Happy Valentines Day to the love of my life ❤️🥰🫶” should be rendered larger and in a separate paragraph from the rest of the ending message.",
+    "Deployment domain must be 5–50 characters and contain only letters, numbers, and hyphens (no spaces, apostrophes, or emojis).",
+    "User approved builder-selected domain name for deployment; use a safe option like \"roadmap-to-sharons-heart\".",
+    "Final Valentine screen: limit/clamp the “No” button dodge movement so it stays close to its original position and cannot move off-screen."
+  ],
+  "known_issues": [
+    "Deployment to production failed due to invalid domain name formatting (contained apostrophe/emoji).",
+    "Final Valentine screen: “No” button dodge behavior sometimes moves the button out of the visible screen area."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-the-full-interactive-story-flow-for-a-valentine-adventure-website-titled-roadmap-to-sharon-s-heart-driven-by-a-step-by-step-ui-screens-or-modal-like-steps-with-a-consistent-guide-character-small-caricature-man-that-shows-scripted-dialogue-and-controls-progression",
+      "title": "Create the full interactive story flow for a Valentine adventure website titled “Roadmap to Sharon's Heart ♥️”, driven by a step-by-step UI (screens or modal-like steps) with a consistent guide character (small caricature man) that shows scripted dialogue and controls progression.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-intro-step-and-the-continue-journey-step-with-exact-dialogue-and-branching-behavior-1-intro-guide-message-oh-hello-there-welcome-to-sharon-s-heart-no-girl-has-ever-made-it-to-this-guy-s-heart-you-re-the-first-person-to-reach-this-far-congrats-2-next-step-asks-do-you-wish-to-continue-this-journey-and-proceed-to-the-next-level-and-find-out-what-sharon-is-hiding-in-his-heart-with-yes-and-no-actions-if-no-is-chosen-show-oh-oh-this-is-a-one-way-street-girl-the-only-way-is-forward-dear-don-t-you-want-to-find-out-what-he-is-hiding-in-his-heart-and-keep-the-user-on-this-step-with-the-ability-to-choose-yes-if-yes-is-chosen-proceed-to-the-3-level-challenge-intro-message-oh-oh-this-guys-means-business-he-has-encrypted-the-access-to-his-heart-with-3-levels-answer-the-questions-correctly-to-proceed-further",
+      "title": "Implement the intro step and the “continue journey” step with exact dialogue and branching behavior: (1) Intro guide message: “Oh hello there. Welcome to Sharon's Heart. No girl has ever made it to this guy's heart. You're the first person to reach this far. Congrats!!!!”. (2) Next step asks: “Do you wish to continue this journey and proceed to the next level and find out what Sharon is hiding in his heart?” with “Yes” and “No” actions. If “No” is chosen, show: “Oh Oh. This is a one-way street, girl. The only way is forward, dear. Don't you want to find out what he is hiding in his heart?” and keep the user on this step with the ability to choose “Yes”. If “Yes” is chosen, proceed to the 3-level challenge intro message: “Oh oh! This guys means business. He has encrypted the access to his heart with 3 levels. Answer the questions correctly to proceed further”.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-3-level-q-a-gate-with-validation-and-progression-rules-level-1-question-what-is-the-nickname-that-he-has-given-to-you-accept-liz-or-liz-case-insensitive-match-is-acceptable-and-on-success-show-yay-you-have-cleared-level-1-here-is-level-2-then-proceed-to-level-2-level-2-question-what-is-the-date-on-which-you-both-confessed-your-love-to-each-other-accept-july-29-july-29-july-29-2023-or-july-29-2023-case-insensitive-match-is-acceptable-and-on-success-proceed-to-level-3-level-3-question-who-is-sharon-s-priority-number-1-accept-liz-or-liz-case-insensitive-match-is-acceptable-and-on-success-proceed-to-the-treasure-step-if-any-answer-is-wrong-at-any-level-show-the-guide-message-shame-shame-puppy-shame-liz-with-a-laughing-face-in-the-ui-and-allow-the-user-to-retry-the-same-level-without-losing-the-overall-flow",
+      "title": "Implement the 3-level Q&A gate with validation and progression rules: Level 1 question: “What is the nickname that he has given to you?”; accept “Liz” or “LIZ” (case-insensitive match is acceptable) and on success show: “Yay. You have cleared level 1. Here is level 2.” then proceed to Level 2. Level 2 question: “What is the date on which you both confessed your love to each other?”; accept “July 29”, “JULY 29”, “July 29 2023”, or “JULY 29 2023” (case-insensitive match is acceptable) and on success proceed to Level 3. Level 3 question: “Who is Sharon's Priority number 1?”; accept “Liz” or “LIZ” (case-insensitive match is acceptable) and on success proceed to the treasure step. If any answer is wrong at any level, show the guide message: “Shame shame, puppy shame, Liz” (with a laughing face in the UI) and allow the user to retry the same level without losing the overall flow.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-treasure-reveal-step-after-level-3-success-show-guide-text-woowwww-you-must-really-love-this-guy-to-know-this-much-about-him-you-have-passed-all-the-levels-and-you-have-found-the-treasure-hidden-deep-inside-his-heart-open-it-display-a-treasure-graphic-that-is-clickable-tappable-on-click-trigger-a-love-burst-flood-effect-and-start-a-continuous-animation-of-heart-love-emojis-floating-from-the-bottom-of-the-page-to-the-top-while-updating-the-guide-dialogue-to-you-have-reached-the-depths-of-his-heart-and-what-do-we-have-here-a-question-is-left-for-you-to-answer",
+      "title": "Implement the treasure reveal step after Level 3 success: show guide text “WOOWWWW! You must really love this guy to know this much about him. You have passed all the levels and you have found the treasure hidden deep inside his heart. Open it”. Display a treasure graphic that is clickable/tappable. On click, trigger a “love burst/flood” effect and start a continuous animation of heart/love emojis floating from the bottom of the page to the top, while updating the guide dialogue to: “You have reached the depths of his heart. And what do we have here???? A question is left for you to answer”.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-final-valentine-prompt-ui-after-the-treasure-activation-show-the-question-will-you-be-my-valentine-with-yes-and-no-buttons-the-no-button-must-dodge-the-cursor-when-the-cursor-gets-near-it-moving-away-5-times-before-returning-to-its-original-position-after-the-dodge-behavior-allow-the-user-to-click-no-and-implement-the-escalating-no-click-sequence-each-time-increasing-the-size-of-the-yes-button-1st-no-click-show-whaaaatttt-really-and-enlarge-yes-slightly-2nd-show-allelum-nammale-onnum-vendallo-and-enlarge-again-3rd-show-how-cruel-you-are-and-enlarge-again-4th-show-yes-paranjal-oru-hug-tharam-and-enlarge-again-5th-show-no-is-not-an-option-anymore-liz-you-are-stuck-with-me-forever-and-ever-and-enlarge-yes-until-it-fully-covers-the-no-button-so-the-user-must-click-yes",
+      "title": "Implement the final Valentine prompt UI after the treasure activation: show the question “Will you be my valentine?” with “Yes” and “No” buttons. The “No” button must dodge the cursor when the cursor gets near it, moving away 5 times before returning to its original position. After the dodge behavior, allow the user to click “No” and implement the escalating “No” click sequence (each time increasing the size of the “Yes” button): 1st No click: show “Whaaaatttt??? Really” and enlarge “Yes” slightly; 2nd: show “Allelum nammale onnum vendallo😒” and enlarge again; 3rd: show “How cruel you are!!!” and enlarge again; 4th: show “Yes paranjal oru Hug tharam 🫣” and enlarge again; 5th: show “No is not an option anymore, Liz. You are stuck with me forever and ever😁” and enlarge “Yes” until it fully covers the “No” button so the user must click “Yes”.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-yes-completion-behavior-for-the-final-prompt-when-yes-is-clicked-at-any-time-show-the-guide-pop-up-message-exactly-yayyyyy-congrats-you-two-you-have-made-him-the-happiest-man-on-earth-by-saying-yes-that-s-the-end-of-the-adventure-for-now-see-you-later-provide-a-clear-replay-or-start-over-control-so-the-experience-can-be-re-run-without-refreshing-the-browser",
+      "title": "Implement the “Yes” completion behavior for the final prompt: when “Yes” is clicked at any time, show the guide pop-up message exactly: “Yayyyyy!!!! Congrats you two!!! You have made him the happiest man on earth by saying \"Yes\". That's the end of the adventure for now. See you later”. Provide a clear “replay” or “start over” control so the experience can be re-run without refreshing the browser.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-valentine-adventure-visual-theme-across-all-steps-background-typography-button-styles-dialog-bubble-styling-transitions-using-a-distinct-style-that-is-not-primarily-blue-purple-and-keep-the-guide-character-and-treasure-visuals-visually-integrated-with-the-theme",
+      "title": "Apply a coherent Valentine/adventure visual theme across all steps (background, typography, button styles, dialog bubble styling, transitions) using a distinct style that is not primarily blue/purple, and keep the guide character and treasure visuals visually integrated with the theme.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-required-static-image-assets-generated-to-the-project-under-frontend-public-assets-generated-and-render-them-in-the-ui-the-small-caricature-man-guide-and-the-treasure-graphic",
+      "title": "Add the required static image assets (generated) to the project under frontend/public/assets/generated and render them in the UI: the small caricature man (guide) and the treasure graphic.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-intro-step-guide-dialogue-to-exactly-oh-hello-there-i-m-the-guide-to-sharon-s-heart-welcome",
+      "title": "Update the Intro step guide dialogue to exactly: “Oh hello there. I’m the guide to Sharon's Heart. Welcome!!”.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-move-the-text-no-girl-has-ever-made-it-to-this-guy-s-heart-you-re-the-first-person-to-reach-this-far-congrats-to-the-next-step-after-the-intro-step-the-continue-journey-step-and-keep-the-continue-journey-question-do-you-wish-to-continue-this-journey-and-proceed-to-the-next-level-and-find-out-what-sharon-is-hiding-in-his-heart-present-in-that-step",
+      "title": "Move the text “No girl has ever made it to this guy's heart. You're the first person to reach this far. Congrats!!!!” to the next step after the Intro step (the Continue Journey step) and keep the Continue Journey question (“Do you wish to continue this journey and proceed to the next level and find out what Sharon is hiding in his heart?”) present in that step.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-continue-journey-no-refusal-message-to-exactly-oh-oh-this-is-a-one-way-street-dear-the-only-way-is-forward-don-t-you-want-to-find-out-what-he-is-hiding-in-his-heart-and-append-the-wish-happy-valentines-day-to-the-love-of-my-life-after-the-existing-ending-message-shown-when-the-user-clicks-yes-at-the-final-valentine-prompt",
+      "title": "Update the Continue Journey “No” refusal message to exactly: “Oh Oh. This is a one-way street, dear. The only way is forward. Don't you want to find out what he is hiding in his heart?” and append the wish “Happy Valentines Day to the love of my life ❤️🥰🫶” after the existing ending message shown when the user clicks “Yes” at the final Valentine prompt.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-ending-screen-so-the-final-wish-text-happy-valentines-day-to-the-love-of-my-life-is-displayed-as-a-separate-paragraph-and-is-visibly-larger-than-the-preceding-ending-message-while-keeping-all-existing-ending-text-unchanged",
+      "title": "Update the ending screen so the final wish text “Happy Valentines Day to the love of my life ❤️🥰🫶” is displayed as a separate paragraph and is visibly larger than the preceding ending message, while keeping all existing ending text unchanged.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-choose-and-set-a-production-domain-name-that-satisfies-the-platform-constraints-5-50-characters-only-lowercase-uppercase-letters-numbers-and-hyphens-no-spaces-apostrophes-or-emojis-use-a-safe-default-like-roadmap-to-sharons-heart",
+      "title": "Choose and set a production domain name that satisfies the platform constraints (5–50 characters; only lowercase/uppercase letters, numbers, and hyphens; no spaces, apostrophes, or emojis). Use a safe default like \"roadmap-to-sharons-heart\".",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-retry-production-deployment-using-the-chosen-valid-domain-name-and-ensure-the-deployment-completes-without-domain-validation-errors",
+      "title": "Retry production deployment using the chosen valid domain name and ensure the deployment completes without domain-validation errors.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-final-valentine-prompt-no-button-dodge-behavior-so-the-button-never-moves-out-of-the-visible-screen-area-and-does-not-move-very-far-from-its-original-position-when-dodging-reduce-dodge-distance-and-constrain-movement-relative-to-the-button-s-original-location",
+      "title": "Update the final Valentine prompt “No” button dodge behavior so the button never moves out of the visible screen area and does not move very far from its original position when dodging (reduce dodge distance and constrain movement relative to the button’s original location).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create interactive Valentine adventure website flow (intro -> continue prompt -> 3-level Q&A -> treasure reveal -> final Valentine question) with scripted dialog and branching responses",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement answer validation for 3 levels (case-insensitive variants) with success progression and failure message \"Shame shame, puppy shame, Liz\"",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add treasure interaction: clicking treasure triggers love burst/flood effect and continuous floating heart emojis animation (bottom-to-top)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement final \"Will you be my valentine?\" interaction: \"No\" button dodges cursor ~5 times, then allows clicks with escalating messages and \"Yes\" button enlarging until covering \"No\"; \"Yes\" ends with final congratulatory message",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add UI/visual assets needs: small caricature man popup/guide character and treasure graphic, consistent Valentine theme styling",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Update final completion wish line “Happy Valentines Day to the love of my life ❤️🥰🫶” to be larger text and placed in its own separate paragraph",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Constrain final-screen “No” button dodge behavior so it stays near its original position and never moves off-screen (reduce dodge distance / clamp within viewport)",
+      "reqIds": [],
+      "status": "in_progress"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Roadmap to Sharon's Heart ♥️",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

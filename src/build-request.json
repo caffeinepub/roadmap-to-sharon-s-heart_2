@@ -1,0 +1,41 @@
+{
+  "kind": "build_request",
+  "title": "Constrain final-screen “No” button dodge so it stays near its original position and never leaves the viewport",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "text": "Update the final Valentine prompt “No” button dodge behavior so the button never moves out of the visible screen area and does not move very far from its original position when dodging (reduce dodge distance and constrain movement relative to the button’s original location).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-6"
+        ],
+        "quotes": [
+          "“No” option is moving out of the screen sometimes. No need for the “No” option to move very far from its original place",
+          "Do it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On the final Valentine prompt step, the “No” button never renders partially or fully off-screen during cursor-dodge behavior (it remains fully visible within the viewport).",
+        "During each dodge, the “No” button displacement from its initial/original position is kept within a small, bounded radius (i.e., it stays near its original position rather than traveling across the screen).",
+        "The dodge behavior still triggers when the cursor approaches the “No” button and still counts toward the existing maximum of 5 dodges before returning to its original position.",
+        "After the dodge limit is reached and the button returns, layout remains stable (no persistent fixed-position offset) and the “No” click escalation flow continues to work as currently implemented."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (compose only).",
+    "Keep all user-facing text in the app unchanged unless explicitly requested by the user."
+  ],
+  "nonGoals": [
+    "Changing the scripted dialogue, story flow, or quiz validation logic.",
+    "Altering deployment/domain configuration or backend logic.",
+    "Redesigning the overall page layout or button styles beyond what is required to constrain the dodge movement."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
